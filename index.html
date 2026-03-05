@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPS Escalade - Suivi des performances</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-header {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-header:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-header:active {
+            transform: translateY(0);
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .color-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .color-btn {
+            padding: 14px;
+            border: 3px solid transparent;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .color-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .color-btn.active {
+            border-color: #333;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+
+        .height-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .height-btn {
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .height-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .height-btn.active {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .route-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .route-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            display: grid;
+            grid-template-columns: auto 1fr auto auto;
+            gap: 15px;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .route-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .route-number {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #667eea;
+            min-width: 50px;
+        }
+
+        .route-details {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .route-date {
+            font-size: 0.8em;
+            color: #999;
+            font-style: italic;
+        }
+
+        .route-color {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: white;
+            width: fit-content;
+        }
+
+        .route-grade {
+            font-weight: 600;
+            color: #555;
+            font-size: 1.1em;
+        }
+
+        .route-height {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            color: white;
+            font-size: 0.9em;
+            white-space: nowrap;
+        }
+
+        .height-1-4 { background: #ef4444; }
+        .height-1-2 { background: #f97316; }
+        .height-3-4 { background: #eab308; }
+        .height-top { background: #22c55e; }
+
+        .btn-secondary {
+            padding: 12px 20px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+            opacity: 0.3;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 20px auto;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 900px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .modal-header h2 {
+            color: #667eea;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+            line-height: 1;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .import-area {
+            margin: 20px 0;
+        }
+
+        .import-area textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 14px;
+            resize: vertical;
+        }
+
+        .import-help {
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .class-summary {
+            margin-top: 20px;
+        }
+
+        .student-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .student-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .student-name {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .student-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 0.95em;
+            color: #666;
+        }
+
+        .student-routes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+        }
+
+        .mini-route {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.85em;
+        }
+
+        .mini-route-number {
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .height-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .color-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .route-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .route-details {
+                align-items: center;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .header-buttons {
+                flex-direction: column;
+            }
+
+            .modal-content {
+                margin: 10px;
+                padding: 20px;
+            }
+
+            .student-routes {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .success-message {
+            background: #22c55e;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧗 EPS Escalade</h1>
+            <p class="subtitle">Suivi des performances individuelles</p>
+            <div class="header-buttons">
+                <button class="btn-header" id="manageClassesBtn">🏫 Gérer les classes</button>
+                <button class="btn-header" id="importStudentsBtn">📋 Importer des élèves</button>
+                <button class="btn-header" id="classSummaryBtn">📊 Récapitulatif classe</button>
+            </div>
+        </header>
+
+        <div id="successMessage"></div>
+
+        <div class="card">
+            <h2 style="margin-bottom: 20px; color: #667eea;">Saisir une performance</h2>
+            
+            <div class="form-group">
+                <label for="classSelect">Classe</label>
+                <select id="classSelect">
+                    <option value="">-- Sélectionner une classe --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="studentSelect">Élève</label>
+                <select id="studentSelect" disabled>
+                    <option value="">-- Sélectionner d'abord une classe --</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="newStudentGroup" style="display: none;">
+                <label for="newStudentName">Nom du nouvel élève</label>
+                <input type="text" id="newStudentName" placeholder="Entrer le nom">
+            </div>
+
+            <div class="form-group">
+                <label for="routeNumber">Numéro de voie (1-24)</label>
+                <input type="number" id="routeNumber" min="1" max="24" placeholder="Ex: 5">
+            </div>
+
+            <div class="form-group">
+                <label>Couleur des prises</label>
+                <div class="color-buttons">
+                    <button class="color-btn" data-color="Rouge" style="background: #dc2626;">Rouge</button>
+                    <button class="color-btn" data-color="Bleu" style="background: #2563eb;">Bleu</button>
+                    <button class="color-btn" data-color="Vert" style="background: #16a34a;">Vert</button>
+                    <button class="color-btn" data-color="Jaune" style="background: #eab308;">Jaune</button>
+                    <button class="color-btn" data-color="Orange" style="background: #ea580c;">Orange</button>
+                    <button class="color-btn" data-color="Noir" style="background: #1f2937;">Noir</button>
+                    <button class="color-btn" data-color="Blanc" style="background: #e5e7eb; color: #333;">Blanc</button>
+                    <button class="color-btn" data-color="Rose" style="background: #db2777;">Rose</button>
+                    <button class="color-btn" data-color="Violet" style="background: #9333ea;">Violet</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="routeGrade">Cotation</label>
+                <input type="text" id="routeGrade" placeholder="Ex: 5a, 6b+, 7a...">
+            </div>
+
+            <div class="form-group">
+                <label>Hauteur atteinte</label>
+                <div class="height-buttons">
+                    <button class="height-btn" data-height="1/4">1/4</button>
+                    <button class="height-btn" data-height="1/2">1/2</button>
+                    <button class="height-btn" data-height="3/4">3/4</button>
+                    <button class="height-btn" data-height="Top">Top</button>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="validateBtn">✓ Valider la voie</button>
+        </div>
+
+        <div class="card" id="billanSection" style="display: none;">
+            <h2 style="margin-bottom: 20px; color: #667eea;">Bilan des performances</h2>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalRoutes">0</div>
+                    <div class="stat-label">Voies tentées</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completedRoutes">0</div>
+                    <div class="stat-label">Tops réalisés</div>
+                </div>
+            </div>
+
+            <div id="routesList"></div>
+
+            <div class="actions">
+                <button class="btn-secondary" id="resetStudentBtn">Réinitialiser cet élève</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Gestion des Classes -->
+    <div id="classesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🏫 Gestion des classes</h2>
+                <button class="close-btn" onclick="closeClassesModal()">&times;</button>
+            </div>
+            <div class="import-help">
+                <strong>Classes existantes :</strong>
+            </div>
+            <div id="classListContent"></div>
+            <div style="margin-top: 20px;">
+                <label for="newClassName" style="display: block; margin-bottom: 8px; font-weight: 600;">Ajouter une nouvelle classe :</label>
+                <input type="text" id="newClassName" placeholder="Ex: 3ème A, 4ème B..." style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; margin-bottom: 10px;">
+                <button class="btn-primary" onclick="addNewClass()">✓ Créer la classe</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Import Élèves -->
+    <div id="importModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📋 Importer une liste d'élèves</h2>
+                <button class="close-btn" onclick="closeImportModal()">&times;</button>
+            </div>
+            <div class="import-help">
+                <strong>Instructions :</strong> Entrez un nom d'élève par ligne.<br>
+                Exemple :<br>
+                Dupont Marie<br>
+                Martin Lucas<br>
+                Bernard Sophie
+            </div>
+            <div class="import-area">
+                <textarea id="studentListInput" placeholder="Dupont Marie
+Martin Lucas
+Bernard Sophie
+Petit Thomas
+Robert Emma"></textarea>
+            </div>
+            <button class="btn-primary" onclick="importStudents()">✓ Importer les élèves</button>
+        </div>
+    </div>
+
+    <!-- Modal Récapitulatif Classe -->
+    <div id="summaryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📊 Récapitulatif de la classe</h2>
+                <button class="close-btn" onclick="closeSummaryModal()">&times;</button>
+            </div>
+            <div id="classSummaryContent"></div>
+        </div>
+    </div>
+
+    <script>
+        let selectedHeight = null;
+        let selectedColor = null;
+        let currentStudent = null;
+        let currentClass = null;
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeApp();
+            loadClasses();
+            setupEventListeners();
+        });
+
+        function initializeApp() {
+            // Initialiser la structure si elle n'existe pas
+            if (!localStorage.getItem('classes')) {
+                localStorage.setItem('classes', JSON.stringify({}));
+            }
+        }
+
+        function setupEventListeners() {
+            // Sélection de la couleur
+            document.querySelectorAll('.color-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    selectedColor = btn.dataset.color;
+                });
+            });
+
+            // Sélection de la hauteur
+            document.querySelectorAll('.height-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.height-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    selectedHeight = btn.dataset.height;
+                });
+            });
+
+            // Gestion de la sélection de classe
+            document.getElementById('classSelect').addEventListener('change', (e) => {
+                const className = e.target.value;
+                currentClass = className;
+                
+                if (className) {
+                    document.getElementById('studentSelect').disabled = false;
+                    loadStudents(className);
+                    document.getElementById('billanSection').style.display = 'none';
+                } else {
+                    document.getElementById('studentSelect').disabled = true;
+                    document.getElementById('studentSelect').innerHTML = '<option value="">-- Sélectionner d\'abord une classe --</option>';
+                    document.getElementById('billanSection').style.display = 'none';
+                }
+            });
+
+            // Gestion de la sélection d'élève
+            document.getElementById('studentSelect').addEventListener('change', (e) => {
+                const value = e.target.value;
+                const newStudentGroup = document.getElementById('newStudentGroup');
+                
+                if (value === 'new') {
+                    newStudentGroup.style.display = 'block';
+                    currentStudent = null;
+                    document.getElementById('billanSection').style.display = 'none';
+                } else if (value) {
+                    newStudentGroup.style.display = 'none';
+                    currentStudent = value;
+                    displayBillan(currentClass, value);
+                } else {
+                    newStudentGroup.style.display = 'none';
+                    currentStudent = null;
+                    document.getElementById('billanSection').style.display = 'none';
+                }
+            });
+
+            // Validation
+            document.getElementById('validateBtn').addEventListener('click', validateRoute);
+
+            // Réinitialisation
+            document.getElementById('resetStudentBtn').addEventListener('click', resetStudent);
+
+            // Modals
+            document.getElementById('manageClassesBtn').addEventListener('click', openClassesModal);
+            document.getElementById('importStudentsBtn').addEventListener('click', openImportModal);
+            document.getElementById('classSummaryBtn').addEventListener('click', openSummaryModal);
+        }
+
+        function loadClasses() {
+            const classes = JSON.parse(localStorage.getItem('classes') || '{}');
+            const select = document.getElementById('classSelect');
+            
+            select.innerHTML = '<option value="">-- Sélectionner une classe --</option>';
+            
+            Object.keys(classes).sort().forEach(className => {
+                const option = document.createElement('option');
+                option.value = className;
+                option.textContent = className;
+                select.appendChild(option);
+            });
+        }
+
+        function loadStudents(className) {
+            const classes = JSON.parse(localStorage.getItem('classes') || '{}');
+            const students = classes[className] || {};
+            const select = document.getElementById('studentSelect');
+            
+            select.innerHTML = `
+                <option value="">-- Sélectionner un élève --</option>
+                <option value="new">+ Ajouter un nouvel élève</option>
+            `;
+            
+            Object.keys(students).sort().forEach(name => {
+                const option = document.createElement('option');
+                option.value = name;
+                option.textContent = name;
+                select.appendChild(option);
+            });
+        }
+
+        function validateRoute() {
+            const classSelect = document.getElementById('classSelect');
+            const studentSelect = document.getElementById('studentSelect');
+            const newStudentName = document.getElementById('newStudentName').value.trim();
+            const routeNumber = document.getElementById('routeNumber').value;
+            const routeGrade = document.getElementById('routeGrade').value.trim();
+
+            // Validation classe
+            if (!classSelect.value) {
+                alert('Veuillez sélectionner une classe');
+                return;
+            }
+
+            // Validation
+            let studentName;
+            if (studentSelect.value === 'new') {
+                if (!newStudentName) {
+                    alert('Veuillez entrer le nom du nouvel élève');
+                    return;
+                }
+                studentName = newStudentName;
+            } else if (studentSelect.value) {
+                studentName = studentSelect.value;
+            } else {
+                alert('Veuillez sélectionner un élève');
+                return;
+            }
+
+            if (!routeNumber || routeNumber < 1 || routeNumber > 24) {
+                alert('Veuillez entrer un numéro de voie entre 1 et 24');
+                return;
+            }
+
+            if (!selectedColor) {
+                alert('Veuillez sélectionner une couleur');
+                return;
+            }
+
+            if (!routeGrade) {
+                alert('Veuillez entrer la cotation');
+                return;
+            }
+
+            if (!selectedHeight) {
+                alert('Veuillez sélectionner une hauteur');
+                return;
+            }
+
+            // Enregistrement
+            const classes = JSON.parse(localStorage.getItem('classes') || '{}');
+            const className = classSelect.value;
+            
+            if (!classes[className]) {
+                classes[className] = {};
+            }
+            
+            if (!classes[className][studentName]) {
+                classes[className][studentName] = {};
+            }
+
+            classes[className][studentName][routeNumber] = {
+                color: selectedColor,
+                grade: routeGrade,
+                height: selectedHeight,
+                date: new Date().toLocaleDateString('fr-FR')
+            };
+
+            localStorage.setItem('classes', JSON.stringify(classes));
+
+            // Message de succès
+            showSuccess('Voie enregistrée avec succès !');
+
+            // Réinitialisation du formulaire
+            if (studentSelect.value === 'new') {
+                loadStudents(className);
+                studentSelect.value = studentName;
+                document.getElementById('newStudentName').value = '';
+                document.getElementById('newStudentGroup').style.display = 'none';
+            }
+
+            document.getElementById('routeNumber').value = '';
+            document.getElementById('routeGrade').value = '';
+            document.querySelectorAll('.height-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+            selectedHeight = null;
+            selectedColor = null;
+
+            currentStudent = studentName;
+            currentClass = className;
+            displayBillan(className, studentName);
+        }
+
+        function showSuccess(message) {
+            const div = document.getElementById('successMessage');
+            div.innerHTML = `<div class="success-message">${message}</div>`;
+            setTimeout(() => {
+                div.innerHTML = '';
+            }, 3000);
+        }
+
+        function displayBillan(className, studentName) {
+            const classes = JSON.parse(localStorage.getItem('classes') || '{}');
+            const routes = classes[className]?.[studentName] || {};
+            
+            const billanSection = document.getElementById('billanSection');
+            billanSection.style.display = 'block';
+
+            // Statistiques
+            const routeNumbers = Object.keys(routes);
+            const totalRoutes = routeNumbers.length;
+            const completedRoutes = routeNumbers.filter(num => routes[num].height === 'Top').length;
+
+            document.getElementById('totalRoutes').textContent = totalRoutes;
+            document.getElementById('completedRoutes').textContent = completedRoutes;
+
+            // Liste des voies
+            const routesList = document.getElementById('routesList');
+            
+            if (totalRoutes === 0) {
+                routesList.innerHTML = `
+                    <div class="empty-state">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        <p>Aucune voie enregistrée pour le moment</p>
+                    </div>
+                `;
+            } else {
+                const sortedRoutes = routeNumbers.sort((a, b) => parseInt(a) - parseInt(b));
+                routesList.innerHTML = '<div class="route-grid">' + sortedRoutes.map(num => {
+                    const route = routes[num];
+                    const heightClass = `height-${route.height.toLowerCase().replace('/', '-')}`;
+                    const colorStyle = getColorStyle(route.color);
+                    const dateStr = route.date || 'Date non disponible';
+                    
+                    return `
+                        <div class="route-item">
+                            <div class="route-number">#${num}</div>
+                            <div class="route-details">
+                                <span class="route-color" style="${colorStyle}">${route.color}</span>
+                                <span class="route-grade">${route.grade}</span>
+                                <span class="route-date">${dateStr}</span>
+                            </div>
+                            <div class="route-height ${heightClass}">${route.height}</div>
+                        </div>
+                    `;
+                }).join('') + '</div>';
+            }
+        }
+
+        function getColorStyle(colorName) {
+            const colorLower = colorName.toLowerCase();
+            const colorMap = {
+                'rouge': '#dc2626',
+                'red': '#dc2626',
+                'bleu': '#2563eb',
+                'blue': '#2563eb',
+                'vert': '#16a34a',
+                'green': '#16a34a',
+                'jaune': '#ca8a04',
+                'yellow': '#ca8a04',
+                'orange': '#ea580c',
+                'noir': '#1f2937',
+                'black': '#1f2937',
+                'blanc': '#6b7280',
+                'white': '#6b7280',
+                'rose': '#db2777',
+                'pink': '#db2777',
+                'violet': '#9333ea',
+                'purple': '#9333ea'
+            };
+
+            return `background: ${colorMap[colorLower] || '#667eea'};`;
+        }
+
+        function resetStudent() {
+            if (!currentStudent || !currentClass) {
+                alert('Aucun élève sélectionné');
+                return;
+            }
+
+            if (confirm(`Voulez-vous vraiment réinitialiser les données de ${currentStudent} ?`)) {
+                const classes = JSON.parse(localStorage.getItem('classes') || '{}');
+                if (classes[currentClass]) {
+                    delete classes[currentClass][currentStudent];
+                    localStorage.setItem('classes', JSON.stringify(classes));
+                }
+                
+                showSuccess('Données de l\'élève réinitialisées');
+                
+                const studentSelect = document.getElementById('studentSelect');
+                studentSelect.value = '';
+                currentStudent = null;
+                
+                document.getElementById('billanSection').style.display = 'none';
+                loadStudents(currentClass);
+            }
+        }
+
+        // Gestion des modals
+        function openClassesModal() {
+            const classes = JSON.parse(localStorage.getItem('classes') || '{}');
+            const classListContent = document.getElementById('classListContent');
+            
+            if (Object.keys(classes).length === 0) {
+                classListContent.innerHTML = '<p style="color: #999; font-style: italic; padding: 20px; text-align: center;">Aucune classe créée</p>';
+            } else {
+                let html = '<div style="display: flex; flex-direction: column; gap: 10px;">';
+                Object.keys(classes).sort().forEach(className => {
+                    const studentCount = Object.keys(classes[className]).length;
+                    html += `
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                            <div>
+                                <strong style="color: #667eea; font-size: 1.1em;">${className}</strong>
+                                <span style="color: #999; margin-left: 10px;">(${studentCount} élève${studentCount > 1 ? 's' : ''})</span>
+                            </div>
+                            <button class="btn-secondary btn-danger" style="padding: 8px 15px;" onclick="deleteClass('${className}')">Supprimer</button>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                classListContent.innerHTML = html;
+            }
+            
+            document.getElementById('classesModal').style.display = 'block';
+        }
+
+        function closeClassesModal() {
+            document.getElementById('classesModal').style.display = 'none';
+        }
+
+        function addNewClass() {
+            const className = document.getElementById('newClassName').value.trim();
+            
+            if (!className) {
+                alert('Veuillez entrer un nom de classe');
+                return;
+            }
+
+            const classes = JSON.parse(localStorage.getItem('classes') || '{}');
+            
+            if (classes[className]) {
+                alert('Cette classe existe déjà');
+                return;
+            }
+
+            classes[className] = {};
+            localStorage.setItem('classes', JSON.stringify(classes));
+            
+            showSuccess(`Classe "${className}" créée avec succès !`);
+            document.getElementById('newClassName').value = '';
+            loadClasses();
+            openClassesModal(); // Rafraîchir la modal
+        }
+
+        function deleteClass(className) {
+            if (confirm(`Voulez-vous vraiment supprimer la classe "${className}" et toutes ses données ?`)) {
+                const classes = JSON.parse(localStorage.getItem('classes') || '{}');
+                delete classes[className];
+                localStorage.setItem('classes', JSON.stringify(classes));
+                
+                showSuccess(`Classe "${className}" supprimée`);
+                
+                // Réinitialiser si c'était la classe active
+                if (currentClass === className) {
+                    currentClass = null;
+                    currentStudent = null;
+                    document.getElementById('classSelect').value = '';
+                    document.getElementById('studentSelect').innerHTML = '<option value="">-- Sélectionner d\'abord une classe --</option>';
+                    document.getElementById('studentSelect').disabled = true;
+                    document.getElementById('billanSection').style.display = 'none';
+                }
+                
+                loadClasses();
+                openClassesModal(); // Rafraîchir la modal
+            }
+        }
+        function openImportModal() {
+            if (!currentClass) {
+                alert('Veuillez d\'abord sélectionner une classe');
+                return;
+            }
+            document.getElementById('importModal').style.display = 'block';
+        }
+
+        function closeImportModal() {
+            document.getElementById('importModal').style.display = 'none';
+        }
+
+        function importStudents() {
+            if (!currentClass) {
+                alert('Veuillez d\'abord sélectionner une classe');
+                return;
+            }
+
+            const input = document.getElementById('studentListInput').value;
+            const lines = input.split('\n').map(line => line.trim()).filter(line => line.length > 0);
+            
+            if (lines.length === 0) {
+                alert('Veuillez entrer au moins un nom d\'élève');
+                return;
+            }
+
+            const classes = JSON.parse(localStorage.getItem('classes') || '{}');
+            
+            if (!classes[currentClass]) {
+                classes[currentClass] = {};
+            }
+            
+            let newCount = 0;
+            
+            lines.forEach(name => {
+                if (!classes[currentClass][name]) {
+                    classes[currentClass][name] = {};
+                    newCount++;
+                }
+            });
+
+            localStorage.setItem('classes', JSON.stringify(classes));
+            
+            showSuccess(`${newCount} élève(s) importé(s) dans ${currentClass} avec succès !`);
+            loadStudents(currentClass);
+            closeImportModal();
+            document.getElementById('studentListInput').value = '';
+        }
+
+        function openSummaryModal() {
+            if (!currentClass) {
+                alert('Veuillez d\'abord sélectionner une classe');
+                return;
+            }
+
+            const classes = JSON.parse(localStorage.getItem('classes') || '{}');
+            const students = classes[currentClass] || {};
+            const summaryContent = document.getElementById('classSummaryContent');
+            
+            if (Object.keys(students).length === 0) {
+                summaryContent.innerHTML = '<div class="empty-state"><p>Aucun élève dans cette classe</p></div>';
+                document.getElementById('summaryModal').style.display = 'block';
+                return;
+            }
+
+            let html = `<h3 style="color: #667eea; margin-bottom: 20px;">Classe : ${currentClass}</h3><div class="class-summary">`;
+            
+            Object.keys(students).sort().forEach(studentName => {
+                const routes = students[studentName];
+                const routeNumbers = Object.keys(routes);
+                const totalRoutes = routeNumbers.length;
+                const totalTops = routeNumbers.filter(num => routes[num].height === 'Top').length;
+                
+                html += `
+                    <div class="student-card">
+                        <div class="student-header">
+                            <div class="student-name">${studentName}</div>
+                            <div class="student-stats">
+                                <span><strong>${totalRoutes}</strong> voies</span>
+                                <span><strong>${totalTops}</strong> tops</span>
+                            </div>
+                        </div>
+                `;
+                
+                if (totalRoutes > 0) {
+                    html += '<div class="student-routes">';
+                    routeNumbers.sort((a, b) => parseInt(a) - parseInt(b)).forEach(num => {
+                        const route = routes[num];
+                        const heightClass = `height-${route.height.toLowerCase().replace('/', '-')}`;
+                        html += `
+                            <div class="mini-route">
+                                <div class="mini-route-number">#${num}</div>
+                                <div class="route-color" style="${getColorStyle(route.color)}">${route.color}</div>
+                                <div style="font-weight: 600; margin: 5px 0;">${route.grade}</div>
+                                <div class="route-height ${heightClass}" style="font-size: 0.8em; padding: 5px 10px;">${route.height}</div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                } else {
+                    html += '<p style="color: #999; font-style: italic;">Aucune voie enregistrée</p>';
+                }
+                
+                html += '</div>';
+            });
+            
+            html += '</div>';
+            summaryContent.innerHTML = html;
+            document.getElementById('summaryModal').style.display = 'block';
+        }
+
+        function closeSummaryModal() {
+            document.getElementById('summaryModal').style.display = 'none';
+        }
+
+        // Fermer les modals en cliquant à l'extérieur
+        window.onclick = function(event) {
+            const importModal = document.getElementById('importModal');
+            const summaryModal = document.getElementById('summaryModal');
+            const classesModal = document.getElementById('classesModal');
+            if (event.target === importModal) {
+                closeImportModal();
+            }
+            if (event.target === summaryModal) {
+                closeSummaryModal();
+            }
+            if (event.target === classesModal) {
+                closeClassesModal();
+            }
+        }
+    </script>
+</body>
+</html>
